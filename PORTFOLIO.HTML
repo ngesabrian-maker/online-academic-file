@@ -1,0 +1,4199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <base target="_top">
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Explore teaching assignments, learning resources, academic assessments and supporting evidence in this educator portfolio.">
+
+  <meta
+    name="theme-color"
+    content="#35123d">
+
+  <meta
+    property="og:type"
+    content="website">
+
+  <meta
+    property="og:site_name"
+    content="Teaching Portfolio">
+
+  <meta
+    property="og:title"
+    content="Teaching & Academic Portfolio">
+
+  <meta
+    property="og:description"
+    content="Explore teaching assignments, learning resources, academic assessments and supporting evidence.">
+
+  <meta
+    property="og:image"
+    content="">
+
+  <meta
+    property="og:image:alt"
+    content="Institution logo">
+
+  <meta
+    name="twitter:card"
+    content="summary">
+
+  <meta
+    name="twitter:title"
+    content="Teaching & Academic Portfolio">
+
+  <meta
+    name="twitter:description"
+    content="Explore teaching assignments, learning resources, academic assessments and supporting evidence.">
+
+  <meta
+    name="twitter:image"
+    content="">
+
+  <meta
+    name="twitter:image:alt"
+    content="Institution logo">
+
+  <link
+    rel="icon"
+    type="image/png">
+
+  <link
+    rel="apple-touch-icon">
+
+  <title>
+    Teaching & Academic Portfolio
+  </title>
+
+
+  <style>
+
+    /* =========================================================
+       GLOBAL RESET
+    ========================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    :root {
+
+      --primary: #64266f;
+      --primary-dark: #35123d;
+      --secondary: #82508c;
+
+      --background: #f4f7fa;
+      --surface: #ffffff;
+
+      --text: #1f2937;
+      --muted: #6b7280;
+
+      --border: #e2e8f0;
+
+      --success: #26734d;
+      --warning: #9a6700;
+      --danger: #a33a3a;
+
+      --restricted-bg: #fff8e6;
+      --restricted-border: #ead28a;
+
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      background:
+        var(--background);
+
+      color:
+        var(--text);
+
+      line-height:
+        1.6;
+
+      overflow-x:
+        hidden;
+
+      -webkit-text-size-adjust:
+        100%;
+
+    }
+
+
+    img {
+
+      max-width:
+        100%;
+
+      height:
+        auto;
+
+    }
+
+
+    a {
+
+      text-decoration:
+        none;
+
+      color:
+        inherit;
+
+    }
+
+
+    button,
+    input,
+    select {
+
+      font-family:
+        inherit;
+
+    }
+
+
+    button,
+    a {
+
+      -webkit-tap-highlight-color:
+        transparent;
+
+    }
+
+
+    /* =========================================================
+       HEADER
+    ========================================================== */
+
+    header {
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary)
+        );
+
+      color:
+        white;
+
+      padding:
+        20px 5%;
+
+      box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.12);
+
+    }
+
+
+    .header-inner {
+
+      max-width:
+        1250px;
+
+      margin:
+        auto;
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        space-between;
+
+      gap:
+        25px;
+
+    }
+
+
+    .brand {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      gap:
+        14px;
+
+      min-width:
+        0;
+
+    }
+
+
+    .brand-logo {
+
+      width:
+        68px;
+
+      height:
+        68px;
+
+      border-radius:
+        10px;
+
+      background:
+        white;
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      overflow:
+        hidden;
+
+      flex-shrink:
+        0;
+
+      border:
+        2px solid rgba(255,255,255,0.9);
+
+    }
+
+
+    .brand-logo img {
+
+      width:
+        100%;
+
+      height:
+        100%;
+
+      object-fit:
+        contain;
+
+      display:
+        block;
+
+    }
+
+
+    .logo-fallback::before {
+
+      content:
+        "LOGO";
+
+      color:
+        var(--primary);
+
+      font-size:
+        13px;
+
+      font-weight:
+        800;
+
+    }
+
+
+    .brand-text {
+
+      min-width:
+        0;
+
+    }
+
+
+    .brand-text h1 {
+
+      margin:
+        0;
+
+      font-size:
+        1.45rem;
+
+      line-height:
+        1.2;
+
+    }
+
+
+    .brand-text p {
+
+      margin:
+        4px 0 0;
+
+      font-size:
+        0.9rem;
+
+      opacity:
+        0.85;
+
+    }
+
+
+    .header-profile {
+
+      text-align:
+        right;
+
+      display:
+        flex;
+
+      flex-direction:
+        column;
+
+      gap:
+        4px;
+
+    }
+
+
+    .header-profile strong {
+
+      font-size:
+        0.92rem;
+
+    }
+
+
+    .header-profile span {
+
+      font-size:
+        0.78rem;
+
+      opacity:
+        0.8;
+
+    }
+
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================== */
+
+    nav {
+
+      background:
+        white;
+
+      border-bottom:
+        1px solid var(--border);
+
+      position:
+        sticky;
+
+      top:
+        0;
+
+      z-index:
+        100;
+
+      box-shadow:
+        0 1px 5px rgba(0, 0, 0, 0.04);
+
+    }
+
+
+    .nav-container {
+
+      max-width:
+        1200px;
+
+      margin:
+        auto;
+
+      display:
+        flex;
+
+      gap:
+        5px;
+
+      overflow-x:
+        auto;
+
+      padding:
+        8px 5%;
+
+      scrollbar-width:
+        thin;
+
+      -webkit-overflow-scrolling:
+        touch;
+
+    }
+
+
+    .nav-container::-webkit-scrollbar {
+
+      height:
+        4px;
+
+    }
+
+
+    .nav-button {
+
+      border:
+        none;
+
+      background:
+        transparent;
+
+      padding:
+        10px 15px;
+
+      cursor:
+        pointer;
+
+      color:
+        var(--muted);
+
+      border-radius:
+        6px;
+
+      white-space:
+        nowrap;
+
+      font-size:
+        14px;
+
+      min-height:
+        40px;
+
+      flex-shrink:
+        0;
+
+    }
+
+
+    .nav-button:hover,
+    .nav-button.active {
+
+      background:
+        #f2eaf4;
+
+      color:
+        var(--primary);
+
+      font-weight:
+        bold;
+
+    }
+
+
+    .nav-button.restricted {
+
+      color:
+        var(--warning);
+
+    }
+
+
+    .nav-button.restricted:hover,
+    .nav-button.restricted.active {
+
+      background:
+        var(--restricted-bg);
+
+      color:
+        var(--warning);
+
+    }
+
+
+    /* =========================================================
+       MAIN
+    ========================================================== */
+
+    main {
+
+      max-width:
+        1200px;
+
+      margin:
+        30px auto;
+
+      padding:
+        0 5%;
+
+      width:
+        100%;
+
+    }
+
+
+    .section {
+
+      display:
+        none;
+
+    }
+
+
+    .section.active {
+
+      display:
+        block;
+
+    }
+
+
+    .section-title {
+
+      margin-bottom:
+        22px;
+
+    }
+
+
+    .section-title h2 {
+
+      color:
+        var(--primary);
+
+      margin-bottom:
+        5px;
+
+      line-height:
+        1.3;
+
+    }
+
+
+    .section-title p {
+
+      color:
+        var(--muted);
+
+    }
+
+
+    /* =========================================================
+       TERM SELECTOR
+    ========================================================== */
+
+    .term-selector-card {
+
+      background:
+        white;
+
+      border:
+        1px solid var(--border);
+
+      border-left:
+        5px solid var(--primary);
+
+      border-radius:
+        10px;
+
+      padding:
+        18px 20px;
+
+      margin-bottom:
+        22px;
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      gap:
+        20px;
+
+      box-shadow:
+        0 2px 7px rgba(0, 0, 0, 0.03);
+
+    }
+
+
+    .term-selector-info {
+
+      min-width:
+        0;
+
+    }
+
+
+    .term-selector-info strong {
+
+      color:
+        var(--primary);
+
+      font-size:
+        17px;
+
+    }
+
+
+    .term-selector-info p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        13px;
+
+      margin-top:
+        4px;
+
+    }
+
+
+    .term-selector-control {
+
+      min-width:
+        240px;
+
+    }
+
+
+    .term-selector-control label {
+
+      display:
+        block;
+
+      font-size:
+        12px;
+
+      font-weight:
+        bold;
+
+      color:
+        var(--muted);
+
+      margin-bottom:
+        5px;
+
+    }
+
+
+    .term-selector-control select {
+
+      width:
+        100%;
+
+      min-height:
+        42px;
+
+      padding:
+        8px 12px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        7px;
+
+      background:
+        white;
+
+      color:
+        var(--text);
+
+      font-size:
+        14px;
+
+      cursor:
+        pointer;
+
+      outline:
+        none;
+
+    }
+
+
+    .term-selector-control select:focus {
+
+      border-color:
+        var(--secondary);
+
+      box-shadow:
+        0 0 0 3px rgba(47, 111, 159, 0.1);
+
+    }
+
+
+    /* =========================================================
+       TERM STATUS
+    ========================================================== */
+
+    .term-status {
+
+      display:
+        flex;
+
+      flex-wrap:
+        wrap;
+
+      gap:
+        10px;
+
+      margin-bottom:
+        22px;
+
+    }
+
+
+    .term-badge {
+
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      padding:
+        6px 11px;
+
+      border-radius:
+        20px;
+
+      font-size:
+        12px;
+
+      font-weight:
+        bold;
+
+      background:
+        #edf7f1;
+
+      color:
+        var(--success);
+
+    }
+
+
+    .term-badge.blue {
+
+      background:
+        #f2eaf4;
+
+      color:
+        var(--primary);
+
+    }
+
+
+    .term-badge.gray {
+
+      background:
+        #f1f3f5;
+
+      color:
+        var(--muted);
+
+    }
+
+
+    /* =========================================================
+       HERO
+    ========================================================== */
+
+    .hero {
+
+      background:
+        white;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        12px;
+
+      padding:
+        35px;
+
+      margin-bottom:
+        25px;
+
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.04);
+
+    }
+
+
+    .hero h2 {
+
+      color:
+        var(--primary);
+
+      margin-bottom:
+        10px;
+
+      font-size:
+        28px;
+
+      line-height:
+        1.3;
+
+    }
+
+
+    .hero p {
+
+      max-width:
+        850px;
+
+      color:
+        #4b5563;
+
+    }
+
+
+    .hero-buttons {
+
+      margin-top:
+        20px;
+
+      display:
+        flex;
+
+      flex-wrap:
+        wrap;
+
+      gap:
+        10px;
+
+    }
+
+
+    /* =========================================================
+       BUTTONS
+    ========================================================== */
+
+    .button {
+
+      display:
+        inline-flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      min-height:
+        42px;
+
+      padding:
+        10px 17px;
+
+      border-radius:
+        7px;
+
+      background:
+        var(--primary);
+
+      color:
+        white;
+
+      font-size:
+        14px;
+
+      border:
+        none;
+
+      cursor:
+        pointer;
+
+      text-align:
+        center;
+
+      line-height:
+        1.3;
+
+      transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+
+    }
+
+
+    .button:hover {
+
+      background:
+        var(--primary-dark);
+
+    }
+
+
+    .button:active {
+
+      transform:
+        scale(0.98);
+
+    }
+
+
+    .button.secondary {
+
+      background:
+        #f0e9f2;
+
+      color:
+        var(--primary);
+
+    }
+
+
+    .button.warning {
+
+      background:
+        var(--warning);
+
+      color:
+        white;
+
+    }
+
+
+    .button.danger {
+
+      background:
+        var(--danger);
+
+      color:
+        white;
+
+    }
+
+
+    /* =========================================================
+       STATISTICS
+    ========================================================== */
+
+    .stats {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+      gap:
+        15px;
+
+      margin-bottom:
+        30px;
+
+    }
+
+
+    .stat-card {
+
+      background:
+        white;
+
+      padding:
+        22px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        10px;
+
+      min-width:
+        0;
+
+    }
+
+
+    .stat-card .number {
+
+      font-size:
+        28px;
+
+      font-weight:
+        bold;
+
+      color:
+        var(--primary);
+
+      line-height:
+        1.2;
+
+    }
+
+
+    .stat-card .label {
+
+      color:
+        var(--muted);
+
+      font-size:
+        14px;
+
+      margin-top:
+        5px;
+
+    }
+
+
+    /* =========================================================
+       CARDS
+    ========================================================== */
+
+    .card-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap:
+        18px;
+
+    }
+
+
+    .card {
+
+      background:
+        white;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        10px;
+
+      padding:
+        22px;
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+      min-width:
+        0;
+
+      overflow-wrap:
+        break-word;
+
+    }
+
+
+    .card:hover {
+
+      transform:
+        translateY(-2px);
+
+      box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.07);
+
+    }
+
+
+    .card-icon {
+
+      font-size:
+        28px;
+
+      margin-bottom:
+        10px;
+
+    }
+
+
+    .card h3 {
+
+      color:
+        var(--primary);
+
+      margin-bottom:
+        8px;
+
+      line-height:
+        1.3;
+
+    }
+
+
+    .card p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        14px;
+
+      margin-bottom:
+        15px;
+
+    }
+
+
+    .card-meta {
+
+      font-size:
+        12px;
+
+      color:
+        var(--muted);
+
+      margin-bottom:
+        12px;
+
+      padding:
+        8px 10px;
+
+      background:
+        #f7f9fb;
+
+      border-radius:
+        6px;
+
+    }
+
+    /* =========================================================
+   COMPLETE TERM FILE
+========================================================= */
+
+.term-complete-file {
+
+  background:
+    linear-gradient(
+      135deg,
+  #f3ebf5,
+      #ffffff
+    );
+
+  border:
+1px solid #dfcde4;
+
+  border-left:
+    5px solid var(--primary);
+
+  border-radius:
+    10px;
+
+  padding:
+    18px 20px;
+
+  margin-bottom:
+    22px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    16px;
+
+  box-shadow:
+    0 2px 7px rgba(0, 0, 0, 0.03);
+
+}
+
+
+.term-complete-file .file-icon {
+
+  width:
+    52px;
+
+  height:
+    52px;
+
+  flex-shrink:
+    0;
+
+  border-radius:
+    10px;
+
+  background:
+    #eadced;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  font-size:
+    27px;
+
+}
+
+
+.term-complete-file .file-content {
+
+  min-width:
+    0;
+
+  flex:
+    1;
+
+}
+
+
+.term-complete-file h3 {
+
+  color:
+    var(--primary);
+
+  margin-bottom:
+    3px;
+
+  line-height:
+    1.3;
+
+}
+
+
+.term-complete-file p {
+
+  color:
+    var(--muted);
+
+  font-size:
+    13px;
+
+  margin-bottom:
+    12px;
+
+}
+
+
+.term-complete-file .button {
+
+  width:
+    auto;
+
+}
+
+
+@media (max-width: 600px) {
+
+  .term-complete-file {
+
+    align-items:
+      flex-start;
+
+    padding:
+      16px;
+
+  }
+
+
+  .term-complete-file .file-icon {
+
+    width:
+      44px;
+
+    height:
+      44px;
+
+    font-size:
+      23px;
+
+  }
+
+
+  .term-complete-file .button {
+
+    width:
+      100%;
+
+  }
+
+}
+    /* =========================================================
+       EMPTY RECORD
+    ========================================================== */
+
+    .empty-record {
+
+      background:
+        white;
+
+      border:
+        1px dashed var(--border);
+
+      border-radius:
+        10px;
+
+      padding:
+        35px 25px;
+
+      text-align:
+        center;
+
+      color:
+        var(--muted);
+
+      grid-column:
+        1 / -1;
+
+    }
+
+
+    .empty-record .empty-icon {
+
+      font-size:
+        38px;
+
+      margin-bottom:
+        8px;
+
+    }
+
+
+    .empty-record h3 {
+
+      color:
+        var(--primary);
+
+      margin-bottom:
+        6px;
+
+    }
+
+
+    .empty-record p {
+
+      max-width:
+        700px;
+
+      margin:
+        auto;
+
+    }
+
+
+    /* =========================================================
+       CURRENT TERM NOTICE
+    ========================================================== */
+
+    .current-term-notice {
+
+      background:
+        #edf7f1;
+
+      border:
+        1px solid #c8e4d3;
+
+      border-left:
+        5px solid var(--success);
+
+      border-radius:
+        9px;
+
+      padding:
+        15px 18px;
+
+      margin-bottom:
+        20px;
+
+    }
+
+
+    .current-term-notice strong {
+
+      color:
+        var(--success);
+
+    }
+
+
+    .current-term-notice p {
+
+      color:
+        #365b46;
+
+      font-size:
+        13px;
+
+      margin-top:
+        3px;
+
+    }
+
+
+    /* =========================================================
+       ARCHIVE NOTICE
+    ========================================================== */
+
+    .archive-notice {
+
+      background:
+        #f5f7f9;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        9px;
+
+      padding:
+        15px 18px;
+
+      margin-bottom:
+        20px;
+
+    }
+
+
+    .archive-notice strong {
+
+      color:
+        var(--primary);
+
+    }
+
+
+    .archive-notice p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        13px;
+
+      margin-top:
+        3px;
+
+    }
+
+
+    /* =========================================================
+       RESTRICTED AREA
+    ========================================================== */
+
+    .restricted-banner {
+
+      background:
+        var(--restricted-bg);
+
+      border:
+        1px solid var(--restricted-border);
+
+      border-radius:
+        10px;
+
+      padding:
+        18px 20px;
+
+      margin-bottom:
+        25px;
+
+      overflow-wrap:
+        break-word;
+
+    }
+
+
+    .restricted-banner h3 {
+
+      color:
+        var(--warning);
+
+      margin-bottom:
+        5px;
+
+    }
+
+
+    .restricted-banner p {
+
+      color:
+        #66551f;
+
+      font-size:
+        14px;
+
+    }
+
+
+    .restricted-banner strong {
+
+      color:
+        #4d3e12;
+
+    }
+
+
+    .restricted-card {
+
+      border-left:
+        4px solid var(--warning);
+
+    }
+
+
+    .restricted-label {
+
+      display:
+        inline-block;
+
+      font-size:
+        11px;
+
+      font-weight:
+        bold;
+
+      padding:
+        4px 8px;
+
+      border-radius:
+        15px;
+
+      background:
+        var(--restricted-bg);
+
+      color:
+        var(--warning);
+
+      margin-bottom:
+        10px;
+
+    }
+
+
+    /* =========================================================
+       DOCUMENT LIST
+    ========================================================== */
+
+    .document-list {
+
+      background:
+        white;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        10px;
+
+      overflow:
+        hidden;
+
+    }
+
+
+    .document {
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      gap:
+        15px;
+
+      padding:
+        17px 20px;
+
+      border-bottom:
+        1px solid var(--border);
+
+    }
+
+
+    .document:last-child {
+
+      border-bottom:
+        none;
+
+    }
+
+
+    .document-info {
+
+      min-width:
+        0;
+
+    }
+
+
+    .document-info h3 {
+
+      font-size:
+        15px;
+
+      color:
+        var(--primary);
+
+    }
+
+
+    .document-info p {
+
+      font-size:
+        13px;
+
+      color:
+        var(--muted);
+
+    }
+
+
+    .document-status {
+
+      display:
+        inline-block;
+
+      font-size:
+        12px;
+
+      padding:
+        5px 9px;
+
+      border-radius:
+        20px;
+
+      background:
+        #edf7f1;
+
+      color:
+        var(--success);
+
+      white-space:
+        nowrap;
+
+    }
+
+
+    .document-status.pending {
+
+      background:
+        #fff8e6;
+
+      color:
+        var(--warning);
+
+    }
+
+
+    .document-status.none {
+
+      background:
+        #f1f3f5;
+
+      color:
+        var(--muted);
+
+    }
+
+
+    /* =========================================================
+       TABLE
+    ========================================================== */
+
+    .table-container {
+
+      background:
+        white;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        10px;
+
+      overflow-x:
+        auto;
+
+      -webkit-overflow-scrolling:
+        touch;
+
+    }
+
+
+    table {
+
+      width:
+        100%;
+
+      border-collapse:
+        collapse;
+
+      min-width:
+        720px;
+
+    }
+
+
+    th,
+    td {
+
+      padding:
+        13px 15px;
+
+      text-align:
+        left;
+
+      border-bottom:
+        1px solid var(--border);
+
+      white-space:
+        nowrap;
+
+    }
+
+
+    th {
+
+      background:
+        #f3edf5;
+
+      color:
+        var(--primary);
+
+      font-size:
+        14px;
+
+    }
+
+
+    td {
+
+      font-size:
+        14px;
+
+    }
+
+
+    /* =========================================================
+       SEARCH
+    ========================================================== */
+
+    .search-box {
+
+      margin-bottom:
+        20px;
+
+    }
+
+
+    .search-box input {
+
+      width:
+        100%;
+
+      padding:
+        13px 15px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        8px;
+
+      font-size:
+        16px;
+
+      outline:
+        none;
+
+      background:
+        white;
+
+      color:
+        var(--text);
+
+      min-height:
+        46px;
+
+    }
+
+
+    .search-box input:focus {
+
+      border-color:
+        var(--secondary);
+
+      box-shadow:
+        0 0 0 3px rgba(47, 111, 159, 0.1);
+
+    }
+
+
+    /* =========================================================
+       ABOUT
+    ========================================================== */
+
+    .about-box {
+
+      background:
+        white;
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        10px;
+
+      padding:
+        25px;
+
+      overflow-wrap:
+        break-word;
+
+    }
+
+
+    .about-box h3 {
+
+      color:
+        var(--primary);
+
+      margin:
+        20px 0 8px;
+
+    }
+
+
+    .about-box h3:first-child {
+
+      margin-top:
+        0;
+
+    }
+
+
+    .about-box p {
+
+      color:
+        #4b5563;
+
+      margin-bottom:
+        10px;
+
+    }
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================== */
+
+    footer {
+
+      margin-top:
+        50px;
+
+      background:
+        var(--primary-dark);
+
+      color:
+        white;
+
+      padding:
+        25px 5%;
+
+    }
+
+
+    .footer-content {
+
+      max-width:
+        1200px;
+
+      margin:
+        auto;
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      gap:
+        20px;
+
+      flex-wrap:
+        wrap;
+
+    }
+
+
+    footer p {
+
+      font-size:
+        13px;
+
+      opacity:
+        0.85;
+
+    }
+
+
+    /* =========================================================
+       TABLET
+    ========================================================== */
+
+    @media (max-width: 1100px) {
+
+      .card-grid {
+
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+      }
+
+    }
+
+
+    @media (max-width: 900px) {
+
+      header {
+
+        padding:
+          20px 4%;
+
+      }
+
+
+      .header-profile {
+
+        display:
+          none;
+
+      }
+
+
+      .stats {
+
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+      }
+
+
+      main {
+
+        padding:
+          0 4%;
+
+      }
+
+
+      .nav-container {
+
+        padding-left:
+          4%;
+
+        padding-right:
+          4%;
+
+      }
+
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================== */
+
+    @media (max-width: 600px) {
+
+      header {
+
+        padding:
+          16px;
+
+      }
+
+
+      .brand-logo {
+
+        width:
+          58px;
+
+        height:
+          58px;
+
+      }
+
+
+      .brand-text h1 {
+
+        font-size:
+          1.2rem;
+
+      }
+
+
+      .brand-text p {
+
+        font-size:
+          0.8rem;
+
+      }
+
+
+      .nav-container {
+
+        padding:
+          7px 10px;
+
+        gap:
+          4px;
+
+      }
+
+
+      .nav-button {
+
+        padding:
+          9px 12px;
+
+        min-height:
+          40px;
+
+        font-size:
+          13px;
+
+      }
+
+
+      main {
+
+        margin:
+          20px auto;
+
+        padding:
+          0 12px;
+
+      }
+
+
+      .term-selector-card {
+
+        flex-direction:
+          column;
+
+        align-items:
+          stretch;
+
+        gap:
+          14px;
+
+        padding:
+          16px;
+
+      }
+
+
+      .term-selector-control {
+
+        width:
+          100%;
+
+        min-width:
+          0;
+
+      }
+
+
+      .hero {
+
+        padding:
+          20px 17px;
+
+      }
+
+
+      .hero h2 {
+
+        font-size:
+          23px;
+
+      }
+
+
+      .hero p {
+
+        font-size:
+          14px;
+
+      }
+
+
+      .hero-buttons {
+
+        display:
+          grid;
+
+        grid-template-columns:
+          1fr;
+
+      }
+
+
+      .hero-buttons .button {
+
+        width:
+          100%;
+
+      }
+
+
+      .stats {
+
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap:
+          10px;
+
+      }
+
+
+      .stat-card {
+
+        padding:
+          16px 14px;
+
+      }
+
+
+      .stat-card .number {
+
+        font-size:
+          23px;
+
+      }
+
+
+      .stat-card .label {
+
+        font-size:
+          12px;
+
+      }
+
+
+      .card-grid {
+
+        grid-template-columns:
+          1fr;
+
+        gap:
+          13px;
+
+      }
+
+
+      .card {
+
+        padding:
+          18px;
+
+      }
+
+
+      .card .button {
+
+        width:
+          100%;
+
+      }
+
+
+      .document {
+
+        flex-direction:
+          column;
+
+        align-items:
+          stretch;
+
+        padding:
+          16px;
+
+      }
+
+
+      .document .button {
+
+        width:
+          100%;
+
+      }
+
+
+      .about-box {
+
+        padding:
+          19px 17px;
+
+      }
+
+
+      footer {
+
+        margin-top:
+          35px;
+
+        padding:
+          22px 16px;
+
+      }
+
+
+      .footer-content {
+
+        flex-direction:
+          column;
+
+      }
+
+    }
+
+
+    /* =========================================================
+       VERY SMALL PHONES
+    ========================================================== */
+
+    @media (max-width: 380px) {
+
+      .brand-logo {
+
+        width:
+          52px;
+
+        height:
+          52px;
+
+      }
+
+
+      .brand-text h1 {
+
+        font-size:
+          1.05rem;
+
+      }
+
+
+      .brand-text p {
+
+        font-size:
+          0.72rem;
+
+      }
+
+
+      .hero h2 {
+
+        font-size:
+          21px;
+
+      }
+
+
+      .stat-card .number {
+
+        font-size:
+          21px;
+
+      }
+
+    }
+
+
+    /* =========================================================
+       TOUCH DEVICES
+    ========================================================== */
+
+    @media (hover: none) and (pointer: coarse) {
+
+      .card:hover {
+
+        transform:
+          none;
+
+        box-shadow:
+          none;
+
+      }
+
+
+      .button {
+
+        min-height:
+          44px;
+
+      }
+
+
+      .nav-button {
+
+        min-height:
+          42px;
+
+      }
+
+    }
+
+
+    /* =========================================================
+       VISUAL REFINEMENTS
+    ========================================================== */
+
+    :root {
+      --background: #f7f4f8;
+      --surface: #ffffff;
+      --text: #302734;
+      --muted: #6d6271;
+      --border: #e6dfe9;
+      --primary: #64266f;
+      --primary-dark: #35123d;
+      --secondary: #82508c;
+      --focus-ring: #b985c5;
+    }
+
+
+    body {
+      line-height: 1.65;
+    }
+
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1000;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: white;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 18px rgba(53, 18, 61, 0.2);
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
+    }
+
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+
+    header {
+      padding-top: 24px;
+      padding-bottom: 24px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(185, 133, 197, 0.24), transparent 28%),
+        linear-gradient(120deg, var(--primary-dark), var(--primary));
+    }
+
+
+    .brand-logo {
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(6, 31, 54, 0.2);
+    }
+
+
+    nav {
+      border-bottom-color: #e5ebf1;
+      box-shadow: 0 4px 16px rgba(18, 45, 70, 0.06);
+    }
+
+
+    .nav-container {
+      gap: 8px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+
+    .nav-container::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    .nav-button {
+      position: relative;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+
+    .nav-button:hover,
+    .nav-button.active {
+      background: #f2eaf4;
+      color: var(--primary);
+    }
+
+
+    .nav-button.active::after {
+      position: absolute;
+      right: 14px;
+      bottom: 3px;
+      left: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+
+    main {
+      margin-top: 38px;
+      margin-bottom: 64px;
+    }
+
+
+    .section-title {
+      margin-bottom: 26px;
+    }
+
+
+    .section-title h2 {
+      margin-bottom: 7px;
+      font-size: clamp(1.65rem, 3vw, 2rem);
+      letter-spacing: -0.035em;
+    }
+
+
+    .section-title p {
+      font-size: 1rem;
+    }
+
+
+    .term-selector-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--secondary);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(22, 53, 81, 0.05);
+    }
+
+
+    .term-selector-info strong {
+      font-size: 1.05rem;
+    }
+
+
+    .term-selector-info p {
+      max-width: 580px;
+      font-size: 0.9rem;
+    }
+
+
+    .term-selector-control label,
+    .search-box label {
+      color: #43576b;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+
+    .term-selector-control select,
+    .search-box input {
+      border-color: #cbd8e4;
+      border-radius: 10px;
+    }
+
+
+    .term-status {
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+
+    .term-badge {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+    }
+
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      border-radius: 18px;
+      padding: clamp(26px, 5vw, 48px);
+      background:
+        radial-gradient(circle at 90% 15%, rgba(185, 133, 197, 0.24), transparent 30%),
+        linear-gradient(120deg, #35123d, #64266f 68%, #82508c);
+      box-shadow: 0 16px 36px rgba(53, 18, 61, 0.18);
+    }
+
+
+    .hero-eyebrow {
+      margin-bottom: 10px;
+      color: #f0dff3 !important;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+
+    .hero h2 {
+      max-width: 700px;
+      margin-bottom: 12px;
+      color: white;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      letter-spacing: -0.04em;
+    }
+
+
+    .hero p {
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1.02rem;
+    }
+
+
+    .hero-buttons {
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+
+    .hero-buttons .button:not(.secondary):not(.warning) {
+      background: white;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+
+    .hero-buttons .button:not(.secondary):not(.warning):hover {
+      background: #f5edf6;
+    }
+
+
+    .hero-buttons .button.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    }
+
+
+    .hero-buttons .button.secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+
+    .stats {
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+
+    .stat-card {
+      border-color: #e1e9f0;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 5px 18px rgba(22, 53, 81, 0.035);
+    }
+
+
+    .stat-card .number {
+      color: var(--primary);
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+
+    .card-grid {
+      gap: 20px;
+      align-items: stretch;
+    }
+
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-color: #e1e9f0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 5px 18px rgba(22, 53, 81, 0.035);
+    }
+
+
+    .card:hover {
+      border-color: #c8d9e8;
+      box-shadow: 0 12px 26px rgba(22, 53, 81, 0.09);
+      transform: translateY(-3px);
+    }
+
+
+    .card-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 14px;
+      background: #f2eaf4;
+      font-size: 24px;
+    }
+
+
+    .card h3 {
+      letter-spacing: -0.015em;
+    }
+
+
+    .card .button,
+    .card .document-status {
+      margin-top: auto;
+    }
+
+
+    .unit-records {
+      width: 100%;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+
+    .unit-records h4 {
+      margin-bottom: 4px;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+
+    .unit-records > p {
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+    }
+
+
+    .unit-records ul {
+      display: grid;
+      gap: 6px;
+      list-style: none;
+    }
+
+
+    .unit-records li {
+      min-width: 0;
+    }
+
+
+    .unit-records li a,
+    .unit-record-unavailable {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 38px;
+      padding: 7px 10px;
+      border: 1px solid #e5ebf1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.82rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+
+    .unit-records li a:hover {
+      border-color: #d6badc;
+      background: #f2eaf4;
+      color: var(--primary);
+    }
+
+
+    .unit-record-action {
+      flex-shrink: 0;
+      color: var(--primary);
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+
+    .unit-record-unavailable {
+      color: var(--muted);
+    }
+
+
+    .unit-record-unavailable .unit-record-action {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+
+    .button {
+      min-height: 44px;
+      border-radius: 9px;
+      padding: 11px 17px;
+      font-weight: 700;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+    }
+
+
+    .button:hover {
+      box-shadow: 0 5px 12px rgba(53, 18, 61, 0.18);
+    }
+
+
+    .document-list,
+    .table-container,
+    .about-box {
+      border-color: #e1e9f0;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(22, 53, 81, 0.04);
+    }
+
+
+    .document {
+      padding: 20px 22px;
+      transition: background 0.18s ease;
+    }
+
+
+    .document:hover {
+      background: #f8fafc;
+    }
+
+
+    .document-info h3 {
+      font-size: 1rem;
+    }
+
+
+    .evidence-unit-card {
+      align-self: stretch;
+    }
+
+
+    .document-status.link-status {
+      margin-top: 10px;
+    }
+
+
+    .link-status[hidden] {
+      display: none;
+    }
+
+
+    .search-box {
+      display: grid;
+      gap: 7px;
+    }
+
+
+    .search-box input {
+      min-height: 50px;
+      padding-left: 16px;
+    }
+
+
+    .search-box #assessmentSearchHelp {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+
+    table {
+      min-width: 680px;
+    }
+
+
+    th {
+      padding-top: 15px;
+      padding-bottom: 15px;
+    }
+
+
+    tbody tr:hover {
+      background: #f7fafc;
+    }
+
+
+    .about-box {
+      padding: clamp(22px, 4vw, 36px);
+    }
+
+
+    footer {
+      margin-top: 0;
+      background:
+        linear-gradient(120deg, var(--primary-dark), #64266f);
+    }
+
+
+    @media (max-width: 900px) {
+      .nav-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+      header {
+        padding: 14px 16px;
+      }
+
+
+      .header-inner {
+        gap: 12px;
+      }
+
+
+      .brand {
+        gap: 11px;
+      }
+
+
+      .brand-logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
+      }
+
+
+      .nav-container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        padding: 8px 10px;
+      }
+
+
+      .nav-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 5px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+      }
+
+
+      .nav-button.restricted {
+        font-size: 0.78rem;
+      }
+
+
+      main {
+        margin-top: 24px;
+        margin-bottom: 42px;
+      }
+
+
+      .term-selector-card {
+        gap: 12px;
+        padding: 18px;
+      }
+
+
+      .term-selector-control,
+      .term-selector-control select {
+        min-width: 0;
+        width: 100%;
+      }
+
+
+      .hero {
+        border-radius: 15px;
+      }
+
+
+      .hero h2 {
+        font-size: clamp(1.65rem, 7vw, 2.15rem);
+      }
+
+
+      .hero-buttons {
+        gap: 10px;
+      }
+
+
+      .hero-buttons .button {
+        min-height: 46px;
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+
+      .stats {
+        margin-bottom: 34px;
+      }
+
+
+      .stat-card {
+        border-radius: 12px;
+        padding: 16px 14px;
+      }
+
+
+      .card {
+        border-radius: 12px;
+      }
+
+
+      .unit-records li a,
+      .unit-record-unavailable {
+        min-height: 42px;
+        padding: 8px;
+      }
+
+
+      .document-info,
+      .about-box,
+      .section-title {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+
+      .table-container {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+
+    @media (max-width: 380px) {
+      .nav-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+
+      .brand-text h1 {
+        font-size: 1.05rem;
+      }
+
+
+      .brand-text p {
+        font-size: 0.72rem;
+      }
+
+
+      main {
+        padding-right: 10px;
+        padding-left: 10px;
+      }
+
+
+      .term-selector-card,
+      .hero,
+      .card,
+      .stat-card {
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
+
+      .term-status {
+        gap: 6px;
+      }
+
+
+      .term-badge {
+        max-width: 100%;
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+      }
+
+
+      .unit-records li a,
+      .unit-record-unavailable {
+        gap: 6px;
+        font-size: 0.78rem;
+      }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+<a class="skip-link" href="#mainContent">
+  Skip to content
+</a>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+  <div class="header-inner">
+
+
+    <div class="brand">
+
+
+      <div class="brand-logo">
+
+        <img
+          id="institutionLogo"
+          alt="Institution logo"
+          onerror="
+            this.style.display='none';
+            this.parentElement.classList.add('logo-fallback');
+          "
+        >
+
+      </div>
+
+
+      <div class="brand-text">
+
+        <h1 id="teacherName">
+          Teacher Name
+        </h1>
+
+        <p id="teacherPortfolioTitle">
+          Teaching & Academic Portfolio
+        </p>
+
+      </div>
+
+
+    </div>
+
+
+    <div class="header-profile">
+
+      <strong id="headerProfessionalTitle">
+        Professional Title
+      </strong>
+
+      <span id="headerSubjectAreas">
+        Subject areas or programmes
+      </span>
+
+      <span id="headerInstitution"></span>
+    </div>
+
+
+  </div>
+
+</header>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav aria-label="Portfolio navigation">
+
+  <div class="nav-container">
+
+
+    <button
+      class="nav-button active"
+      type="button"
+      aria-current="page"
+      aria-controls="home"
+      onclick="showSection('home', this)">
+
+      Home
+
+    </button>
+
+
+    <button
+      class="nav-button"
+      type="button"
+      aria-controls="teaching"
+      onclick="showSection('teaching', this)">
+
+      Teaching
+
+    </button>
+
+
+    <button
+      class="nav-button"
+      type="button"
+      aria-controls="resources"
+      onclick="showSection('resources', this)">
+
+      Learning Resources
+
+    </button>
+
+
+    <button
+      class="nav-button"
+      type="button"
+      aria-controls="evidence"
+      onclick="showSection('evidence', this)">
+
+      Evidence
+
+    </button>
+
+
+    <button
+      class="nav-button"
+      type="button"
+      aria-controls="about"
+      onclick="showSection('about', this)">
+
+      Profile
+
+    </button>
+
+
+    <button
+      class="nav-button restricted"
+      type="button"
+      aria-controls="restricted"
+      onclick="showSection('restricted', this)">
+
+      🔒 Restricted Documents
+
+    </button>
+
+
+  </div>
+
+</nav>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main id="mainContent">
+
+
+<!-- =========================================================
+     HOME
+========================================================= -->
+
+<section
+  id="home"
+  class="section active">
+
+
+  <!-- TERM SELECTOR -->
+
+  <div class="term-selector-card">
+
+
+    <div class="term-selector-info">
+
+      <strong>
+        Academic Record
+      </strong>
+
+      <p>
+
+        Choose a term to view its teaching assignments,
+        resources and supporting evidence.
+
+      </p>
+
+    </div>
+
+
+    <div class="term-selector-control">
+
+      <label for="termSelector">
+        Choose academic term
+      </label>
+
+
+      <select
+        id="termSelector"
+        onchange="changeTerm(this.value)">
+      </select>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- TERM STATUS -->
+
+  <div class="term-status">
+
+
+    <span class="term-badge blue">
+
+      Academic Period:
+
+      <span
+        class="selected-term"
+        style="margin-left:4px;">
+
+        2026 Term 3
+
+      </span>
+
+    </span>
+
+
+    <span
+      class="term-badge"
+      id="termStatus">
+
+      Current Term
+
+    </span>
+
+
+  </div>
+
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <p class="hero-eyebrow" id="heroEyebrow">
+      Teaching &amp; Learning
+    </p>
+
+    <h2>
+      Teaching, learning &amp; evidence
+    </h2>
+
+
+    <p>
+
+      Browse teaching assignments, learning materials and
+      supporting evidence. Choose an academic term above to
+      explore its records.
+
+    </p>
+
+
+    <div class="hero-buttons">
+
+
+      <button
+        class="button"
+        type="button"
+        onclick="showSectionById('teaching')">
+
+        View teaching units
+
+      </button>
+
+
+      <button
+        class="button secondary"
+        type="button"
+        onclick="showSectionById('resources')">
+
+        Browse learning resources
+
+      </button>
+
+
+      <button
+        class="button warning"
+        type="button"
+        onclick="showSectionById('restricted')">
+
+        🔒 Academic Documents
+
+      </button>
+
+
+    </div>
+
+
+  </div>
+
+
+  <!-- STATISTICS -->
+
+  <div class="stats">
+
+
+    <div class="stat-card">
+
+      <div class="number" id="experienceYears">
+        —
+      </div>
+
+      <div class="label">
+        <span id="experienceLabel">Years of Experience</span>
+      </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <div
+        class="number"
+        id="unitCount">
+
+        0
+
+      </div>
+
+      <div class="label">
+        Units Recorded This Term
+      </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <div
+        class="number"
+        id="assessmentCount">
+
+        0
+
+      </div>
+
+      <div class="label">
+        Assessments Recorded
+      </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <div class="number">
+        3
+      </div>
+
+      <div class="label">
+        Terms Per Academic Year
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- PORTFOLIO SECTIONS -->
+
+  <div class="section-title">
+
+    <h2>
+      Portfolio Sections
+    </h2>
+
+    <p>
+      Access the academic record for the selected term.
+    </p>
+
+  </div>
+
+
+  <div class="card-grid">
+
+
+    <div class="card">
+
+      <div class="card-icon">
+        📚
+      </div>
+
+      <h3>
+        Teaching
+      </h3>
+
+      <p>
+        Browse each unit's folder, including its CATs,
+        exams, plans and learning resources.
+      </p>
+
+      <button
+        class="button"
+        type="button"
+        onclick="showSectionById('teaching')">
+
+        View teaching units
+
+      </button>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="card-icon">
+        📖
+      </div>
+
+      <h3>
+        Learning Resources
+      </h3>
+
+      <p>
+        Lecture notes, digital learning materials,
+        presentations and revision resources.
+      </p>
+
+      <button
+        class="button"
+        type="button"
+        onclick="showSectionById('resources')">
+
+        Browse resources
+
+      </button>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="card-icon">
+        📋
+      </div>
+
+      <h3>
+        Unit Plans &amp; Evidence
+      </h3>
+
+      <p>
+        Lesson plans, session plans and supporting evidence,
+        organized by teaching unit.
+      </p>
+
+      <button
+        class="button"
+        type="button"
+        onclick="showSectionById('evidence')">
+
+        View unit evidence
+
+      </button>
+
+    </div>
+
+
+    <div class="card restricted-card">
+
+      <span class="restricted-label">
+        RESTRICTED
+      </span>
+
+      <div class="card-icon">
+        🔒
+      </div>
+
+      <h3>
+        Academic Assessments
+      </h3>
+
+      <p>
+        CATs, examinations, marking schemes and
+        question banks requiring controlled access.
+      </p>
+
+      <button
+        class="button warning"
+        type="button"
+        onclick="showSectionById('restricted')">
+
+        View restricted documents
+
+      </button>
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<!-- =========================================================
+     TEACHING
+========================================================= -->
+
+<section
+  id="teaching"
+  class="section">
+
+
+  <div class="section-title">
+
+    <h2>
+      Teaching
+    </h2>
+
+    <p>
+      Teaching assignments for
+      <strong class="selected-term">
+        2026 Term 3
+      </strong>.
+    </p>
+
+  </div>
+
+
+<div
+  id="teachingNotice">
+</div>
+
+
+<!-- COMPLETE TERM FILE -->
+
+<div
+  id="termCompleteFile">
+</div>
+
+
+<!-- INDIVIDUAL UNIT RECORDS -->
+
+<div
+  class="card-grid"
+  id="teachingUnits">
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     LEARNING RESOURCES
+========================================================= -->
+
+<section
+  id="resources"
+  class="section">
+
+
+  <div class="section-title">
+
+    <h2>
+      Learning Resources
+    </h2>
+
+    <p>
+
+      Digital learning resources associated with
+      <strong class="selected-term">
+        2026 Term 3
+      </strong>.
+
+    </p>
+
+  </div>
+
+
+  <div
+    id="resourceNotice">
+  </div>
+
+
+  <div class="card-grid">
+
+
+    <div class="card">
+
+      <div class="card-icon">
+        📖
+      </div>
+
+      <h3>
+        Course Notes &amp; Learning Materials
+      </h3>
+
+      <p>
+
+        Course notes and structured learning materials
+        prepared to support teaching, revision and
+        independent study.
+
+      </p>
+
+      <a
+        id="lectureNotesLink"
+        class="button"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Open Course Notes
+
+      </a>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="card-icon">
+        🎥
+      </div>
+
+      <h3>
+        Multimedia Resources
+      </h3>
+
+      <p>
+
+        Educational videos, demonstrations, diagrams
+        and other multimedia learning materials.
+
+      </p>
+
+      <a
+        id="multimediaLink"
+        class="button"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        View Resources
+
+      </a>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="card-icon">
+        📊
+      </div>
+
+      <h3>
+        Presentations
+      </h3>
+
+      <p>
+
+        PowerPoint presentations and visual teaching
+        materials used during academic instruction.
+
+      </p>
+
+      <a
+        id="presentationsLink"
+        class="button"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        View Presentations
+
+      </a>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="card-icon">
+        📚
+      </div>
+
+      <h3>
+        Revision Materials
+      </h3>
+
+      <p>
+
+        Revision guides, summaries, practice questions
+        and student support materials.
+
+      </p>
+
+      <a
+        id="revisionLink"
+        class="button"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        View Materials
+
+      </a>
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<!-- =========================================================
+     TEACHING EVIDENCE
+========================================================= -->
+
+<section
+  id="evidence"
+  class="section">
+
+
+  <div class="section-title">
+
+    <h2>
+      Unit Plans &amp; Evidence
+    </h2>
+
+    <p>
+
+      Lesson plans, session plans and supporting evidence
+      are grouped by teaching unit for
+      <strong class="selected-term">
+        2026 Term 3
+      </strong>.
+
+    </p>
+
+  </div>
+
+
+  <div
+    id="evidenceNotice">
+  </div>
+
+
+  <div
+    class="card-grid"
+    id="unitEvidence">
+  </div>
+
+
+</section>
+
+
+<!-- =========================================================
+     RESTRICTED DOCUMENTS
+========================================================= -->
+
+<section
+  id="restricted"
+  class="section">
+
+
+  <div class="section-title">
+
+    <h2>
+      🔒 Restricted Academic Documents
+    </h2>
+
+    <p>
+      Assessment and examination materials requiring
+      authorized access.
+    </p>
+
+  </div>
+
+
+  <div class="restricted-banner">
+
+
+    <h3>
+      🔐 Authorized Academic Access
+    </h3>
+
+
+    <p>
+
+      This section contains assessment materials that may
+      include <strong>CAT papers, examinations, marking
+      schemes and question banks</strong>.
+
+      Access is controlled through the permissions
+      configured for the relevant Google Drive resources.
+
+    </p>
+
+
+    <p style="margin-top:8px;">
+
+      <strong>
+        Important:
+      </strong>
+
+      This portfolio does not bypass Google Drive
+      permissions. Users must already have appropriate
+      access to restricted files.
+
+    </p>
+
+
+  </div>
+
+
+  <div class="card-grid">
+
+
+    <div class="card restricted-card">
+
+      <span class="restricted-label">
+        RESTRICTED
+      </span>
+
+      <div class="card-icon">
+        📝
+      </div>
+
+      <h3>
+        CAT Papers
+      </h3>
+
+      <p>
+        Continuous Assessment Tests prepared for
+        relevant units and student groups.
+      </p>
+
+      <a
+        class="button warning"
+        href="PASTE_RESTRICTED_CAT_FOLDER_LINK_HERE"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Open CAT Repository
+
+      </a>
+
+    </div>
+
+
+    <div class="card restricted-card">
+
+      <span class="restricted-label">
+        RESTRICTED
+      </span>
+
+      <div class="card-icon">
+        📄
+      </div>
+
+      <h3>
+        Examinations
+      </h3>
+
+      <p>
+        Main examination papers and related assessment
+        documentation.
+      </p>
+
+      <a
+        class="button warning"
+        href="PASTE_RESTRICTED_EXAM_FOLDER_LINK_HERE"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Open Examination Repository
+
+      </a>
+
+    </div>
+
+
+    <div class="card restricted-card">
+
+      <span class="restricted-label">
+        RESTRICTED
+      </span>
+
+      <div class="card-icon">
+        ✅
+      </div>
+
+      <h3>
+        Marking Schemes
+      </h3>
+
+      <p>
+        Marking schemes corresponding to CATs and
+        examination papers.
+      </p>
+
+      <a
+        class="button warning"
+        href="PASTE_RESTRICTED_MARKING_SCHEMES_LINK_HERE"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Open Marking Schemes
+
+      </a>
+
+    </div>
+
+
+    <div class="card restricted-card">
+
+      <span class="restricted-label">
+        RESTRICTED
+      </span>
+
+      <div class="card-icon">
+        📚
+      </div>
+
+      <h3>
+        Question Banks
+      </h3>
+
+      <p>
+        Question banks and assessment items used for
+        formative and summative assessment development.
+      </p>
+
+      <a
+        class="button warning"
+        href="PASTE_RESTRICTED_QUESTION_BANK_LINK_HERE"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Open Question Bank
+
+      </a>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- ASSESSMENT REGISTER -->
+
+  <div style="margin-top:30px;">
+
+
+    <div class="section-title">
+
+      <h2>
+        Assessment Register
+      </h2>
+
+      <p>
+
+        Assessment records for
+        <strong class="selected-term">
+          2026 Term 3
+        </strong>.
+
+      </p>
+
+    </div>
+
+
+    <div class="search-box">
+
+      <label for="assessmentSearch">
+        Find an assessment
+      </label>
+
+      <input
+        type="search"
+        id="assessmentSearch"
+        placeholder="Search by unit, assessment or programme"
+        aria-describedby="assessmentSearchHelp"
+        oninput="searchAssessments()">
+
+      <p id="assessmentSearchHelp">
+        Results update as you type.
+      </p>
+
+    </div>
+
+
+    <div class="table-container">
+
+      <table id="assessmentTable">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Unit / Subject
+            </th>
+
+            <th>
+              Assessment
+            </th>
+
+            <th>
+              Level / Programme
+            </th>
+
+            <th>
+              Document
+            </th>
+
+            <th>
+              Access
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+        </tbody>
+
+
+      </table>
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<!-- =========================================================
+     PROFILE
+========================================================= -->
+
+<section
+  id="about"
+  class="section">
+
+
+  <div class="section-title">
+
+    <h2>
+      Professional Profile
+    </h2>
+
+    <p>
+      Background, teaching practice and professional interests.
+    </p>
+
+  </div>
+
+
+  <div class="about-box" id="profileSections"></div>
+
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+
+  <div class="footer-content">
+
+
+    <div>
+
+      <strong id="footerTeacherName">
+        Teacher Name
+      </strong>
+
+      <p id="footerPortfolioTitle">
+        Teaching & Academic Portfolio
+      </p>
+
+    </div>
+
+
+    <div>
+
+      <p id="footerInstitutionText">
+        Academic records are organized by academic
+        year and term.
+      </p>
+
+      <p id="footerInstitutionDetails">
+        General and restricted documents are maintained
+        through controlled academic resources.
+      </p>
+
+      <p id="footerCopyright" style="margin-top:5px;">
+        © 2026 Teacher Name
+      </p>
+
+    </div>
+
+
+  </div>
+
+
+</footer>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="js/teacher-profile.js"></script>
+<script src="js/portfolio-data.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/ui.js"></script>
+
+
+</body>
+
+</html>
