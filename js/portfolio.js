@@ -1,12 +1,232 @@
-/* =========================================================
-   SELECTED TERM
+function getLocalDateKey(date) {
 
-   Term 3 2026 is the default because the current
-   academic period is September–December.
-========================================================= */
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
+
+}
+
+
+function findTermIdForDate(date) {
+
+  const dateKey =
+    getLocalDateKey(date);
+
+
+  return Object.keys(PORTFOLIO.terms).find(
+    function(termId) {
+
+      const term =
+        PORTFOLIO.terms[termId];
+
+
+      return term.startDate &&
+        term.endDate &&
+        term.startDate <= dateKey &&
+        dateKey <= term.endDate;
+
+    }
+  ) || null;
+
+}
+
+
+function getDefaultTermId(date) {
+
+  const currentTermId =
+    findTermIdForDate(date);
+
+
+  if (currentTermId) {
+
+    return currentTermId;
+
+  }
+
+
+  const dateKey =
+    getLocalDateKey(date);
+
+
+  const previousTerms =
+    Object.keys(PORTFOLIO.terms)
+      .filter(function(termId) {
+
+        return PORTFOLIO.terms[termId].endDate < dateKey;
+
+      })
+      .sort(function(firstId, secondId) {
+
+        return PORTFOLIO.terms[secondId].endDate.localeCompare(
+          PORTFOLIO.terms[firstId].endDate
+        );
+
+      });
+
+
+  if (previousTerms.length > 0) {
+
+    return previousTerms[0];
+
+  }
+
+
+  return Object.keys(PORTFOLIO.terms)[0] ||
+    PORTFOLIO.currentTerm;
+
+}
+
 
 let selectedTerm =
-  PORTFOLIO.currentTerm;
+  getDefaultTermId(new Date());
+
+let hasManualTermSelection =
+  false;
+
+
+function refreshDefaultTerm() {
+
+  const currentDefault =
+    getDefaultTermId(new Date());
+
+
+  if (
+    !hasManualTermSelection &&
+    selectedTerm !== currentDefault
+  ) {
+
+    selectedTerm =
+      currentDefault;
+
+    renderTermSelector();
+
+    renderPortfolio();
+
+  }
+
+}
+
+
+window.setInterval(
+  refreshDefaultTerm,
+  60000
+);
+
+
+function getCompletedYearsSince(startDateValue, currentDate) {
+
+  const dateParts =
+    /^(\d{4})-(\d{2})-(\d{2})$/.exec(
+      startDateValue || ""
+    );
+
+
+  if (!dateParts) {
+
+    return null;
+
+  }
+
+
+  const startYear =
+    Number(dateParts[1]);
+
+  const startMonth =
+    Number(dateParts[2]);
+
+  const startDay =
+    Number(dateParts[3]);
+
+  const anniversary =
+    new Date(
+      startYear,
+      startMonth - 1,
+      startDay
+    );
+
+
+  if (
+    anniversary.getFullYear() !== startYear ||
+    anniversary.getMonth() !== startMonth - 1 ||
+    anniversary.getDate() !== startDay
+  ) {
+
+    return null;
+
+  }
+
+
+  let completedYears =
+    currentDate.getFullYear() - startYear;
+
+  const anniversaryHasNotOccurred =
+    currentDate.getMonth() < startMonth - 1 ||
+    (
+      currentDate.getMonth() === startMonth - 1 &&
+      currentDate.getDate() < startDay
+    );
+
+
+  if (anniversaryHasNotOccurred) {
+
+    completedYears -= 1;
+
+  }
+
+
+  return Math.max(
+    0,
+    completedYears
+  );
+
+}
+
+
+function updateExperienceYears() {
+
+  const profile =
+    window.TEACHER_PROFILE;
+
+  const experienceYearsEl =
+    document.getElementById(
+      "experienceYears"
+    );
+
+
+  if (!profile || !experienceYearsEl) {
+
+    return;
+
+  }
+
+
+  const years =
+    getCompletedYearsSince(
+      profile.graduationDate,
+      new Date()
+    );
+
+  const displayedYears =
+    years === null
+      ? null
+      : Math.max(0, years - 1);
+
+
+  experienceYearsEl.textContent =
+    displayedYears === null
+      ? "—"
+      : String(displayedYears) + "+";
+
+}
+
+
+window.setInterval(
+  updateExperienceYears,
+  60000
+);
+
 
 function applyTeacherProfile() {
   const profile = window.TEACHER_PROFILE;
@@ -30,7 +250,7 @@ function applyTeacherProfile() {
   if (roleEl) roleEl.textContent = profile.professionalTitle || "";
   if (subjectAreasEl) subjectAreasEl.textContent = profile.subjectAreas || "";
   if (eyebrowEl) eyebrowEl.textContent = profile.heroEyebrow || "Teaching & Learning";
-  if (experienceYearsEl) experienceYearsEl.textContent = profile.experienceYears || "—";
+  if (experienceYearsEl) updateExperienceYears();
   if (experienceLabelEl) experienceLabelEl.textContent = profile.experienceLabel || "Years of Experience";
   if (logoEl) {
     logoEl.alt = profile.logoAlt || profile.institution || "Institution logo";
@@ -84,14 +304,21 @@ function applyTeacherProfile() {
   const twitterImageMeta = document.querySelector('meta[name="twitter:image"]');
   const ogImageAltMeta = document.querySelector('meta[property="og:image:alt"]');
   const twitterImageAltMeta = document.querySelector('meta[name="twitter:image:alt"]');
-  const logoUrl = profile.logoPath ? encodeURI(profile.logoPath) : "";
+  const logoUrl = profile.logoPath
+    ? new URL(profile.logoPath, document.baseURI).href
+    : "";
   if (ogImageMeta) ogImageMeta.setAttribute("content", logoUrl);
   if (twitterImageMeta) twitterImageMeta.setAttribute("content", logoUrl);
   if (ogImageAltMeta) ogImageAltMeta.setAttribute("content", profile.logoAlt || "Institution logo");
   if (twitterImageAltMeta) twitterImageAltMeta.setAttribute("content", profile.logoAlt || "Institution logo");
 
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function(link) {
-    if (profile.logoPath) link.setAttribute("href", encodeURI(profile.logoPath));
+    if (profile.logoPath) {
+      link.setAttribute(
+        "href",
+        new URL(profile.logoPath, document.baseURI).href
+      );
+    }
   });
 
   const root = document.documentElement;
@@ -163,6 +390,9 @@ function changeTerm(termId) {
   selectedTerm =
     termId;
 
+  hasManualTermSelection =
+    termId !== getDefaultTermId(new Date());
+
 
   renderPortfolio();
 
@@ -212,8 +442,6 @@ function renderPortfolio() {
 
   renderUnitEvidence(term);
 
-  updateTermNotices(term);
-
 }
 
 
@@ -242,8 +470,25 @@ function updateTermDisplay(term) {
 
   if (status) {
 
+    const today =
+      getLocalDateKey(new Date());
+
+    const isCurrentTerm =
+      findTermIdForDate(new Date()) === selectedTerm;
+
+    const displayStatus =
+      isCurrentTerm
+        ? "Current Term"
+        : term.startDate && today < term.startDate
+          ? "Upcoming Term"
+          : term.endDate && today > term.endDate
+            ? term.status === "No Record"
+              ? "No Record"
+              : "Past Term"
+            : term.status;
+
     status.textContent =
-      term.status;
+      displayStatus;
 
 
     status.className =
@@ -251,7 +496,7 @@ function updateTermDisplay(term) {
 
 
     if (
-      term.status ===
+      displayStatus ===
       "No Record"
     ) {
 
@@ -334,140 +579,6 @@ function renderTermSelector() {
 
 
 /* =========================================================
-   TERM NOTICES
-========================================================= */
-
-function updateTermNotices(term) {
-
-
-  const teachingNotice =
-    document.getElementById(
-      "teachingNotice"
-    );
-
-
-  const resourceNotice =
-    document.getElementById(
-      "resourceNotice"
-    );
-
-
-  const evidenceNotice =
-    document.getElementById(
-      "evidenceNotice"
-    );
-
-
-  if (
-    term.status ===
-    "No Record"
-  ) {
-
-
-    const notice = `
-
-      <div class="archive-notice">
-
-        <strong>
-          Archived Academic Period
-        </strong>
-
-        <p>
-
-          No teaching, assessment or supporting
-          portfolio records are currently entered
-          for ${escapeHTML(term.label)}.
-
-          This does not imply that no teaching
-          activities occurred; it indicates that
-          a portfolio record has not yet been
-          entered for this period.
-
-        </p>
-
-      </div>
-
-    `;
-
-
-    if (teachingNotice) {
-
-      teachingNotice.innerHTML =
-        notice;
-
-    }
-
-
-    if (resourceNotice) {
-
-      resourceNotice.innerHTML =
-        notice;
-
-    }
-
-
-    if (evidenceNotice) {
-
-      evidenceNotice.innerHTML =
-        notice;
-
-    }
-
-
-  } else {
-
-
-    const notice = `
-
-      <div class="current-term-notice">
-
-        <strong>
-          Current Academic Period
-        </strong>
-
-        <p>
-
-          This is the active teaching period:
-          ${escapeHTML(term.period)}.
-
-          Records added here belong specifically
-          to ${escapeHTML(term.label)}.
-
-        </p>
-
-      </div>
-
-    `;
-
-
-    if (teachingNotice) {
-
-      teachingNotice.innerHTML =
-        notice;
-
-    }
-
-
-    if (resourceNotice) {
-
-      resourceNotice.innerHTML =
-        notice;
-
-    }
-
-
-    if (evidenceNotice) {
-
-      evidenceNotice.innerHTML =
-        notice;
-
-    }
-
-  }
-
-}
-
-/* =========================================================
    RENDER COMPLETE TERM FILE
 
    Displays the main academic folder for the selected
@@ -503,28 +614,6 @@ function renderTermCompleteFile(term) {
 
 
   if (!hasFile) {
-
-    container.innerHTML = `
-
-      <div class="archive-notice">
-
-        <strong>
-          Complete Term File Not Available
-        </strong>
-
-        <p>
-
-          A complete academic folder has not yet
-          been linked for ${escapeHTML(
-            term.label
-          )}.
-
-        </p>
-
-      </div>
-
-    `;
-
     return;
 
   }
@@ -558,9 +647,8 @@ function renderTermCompleteFile(term) {
 
         <p>
 
-          Open the complete academic folder for
-          this term before accessing the individual
-          unit records below.
+          Open the folder containing this term's
+          complete academic record.
 
         </p>
 
@@ -589,6 +677,103 @@ function renderTermCompleteFile(term) {
 /* =========================================================
    RENDER TEACHING UNITS
 ========================================================= */
+
+function renderUnitPlanEmbed(title, url, id) {
+
+  if (!url) {
+
+    return "";
+
+  }
+
+
+  return `
+    <dialog
+      class="unit-plan-dialog"
+      id="${escapeAttribute(id)}-dialog"
+      aria-labelledby="${escapeAttribute(id)}-title"
+      onclick="if (event.target === this) this.close()">
+      <div class="unit-plan-dialog-content">
+        <header class="unit-plan-dialog-header">
+          <h2 id="${escapeAttribute(id)}-title">${escapeHTML(title)}</h2>
+          <button
+            class="unit-plan-close"
+            type="button"
+            aria-label="Close ${escapeAttribute(title)} preview"
+            onclick="closeUnitPlanPreview('${escapeAttribute(id)}-dialog')">
+            <span aria-hidden="true">&times;</span>
+            <span>Close preview</span>
+          </button>
+        </header>
+        <iframe
+          src="${escapeAttribute(url)}"
+          title="${escapeAttribute(title)}"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </dialog>
+  `;
+
+}
+
+
+function openUnitPlanPreview(id) {
+
+  const dialog =
+    document.getElementById(
+      id + "-dialog"
+    );
+
+
+  if (dialog && typeof dialog.showModal === "function") {
+
+    dialog.showModal();
+
+  }
+
+}
+
+
+function closeUnitPlanPreview(dialogId) {
+
+  const dialog =
+    document.getElementById(
+      dialogId
+    );
+
+
+  if (dialog && dialog.open) {
+
+    dialog.close();
+
+  }
+
+}
+
+
+function renderUnitPlanEmbeds(unit, sectionPrefix) {
+
+  const planTitle =
+    unit.planTitle ||
+    unit.name;
+
+
+  return [
+    renderUnitPlanEmbed(
+      planTitle + " Learning Plan",
+      unit.learningPlanEmbed,
+      sectionPrefix + "-learning-plan"
+    ),
+    renderUnitPlanEmbed(
+      planTitle + " Session Plan",
+      unit.sessionPlanEmbed,
+      sectionPrefix + "-session-plan"
+    )
+  ].join("");
+
+}
+
 
 function renderTeachingUnits(term) {
 
@@ -650,17 +835,17 @@ function renderTeachingUnits(term) {
 
 
   term.units.forEach(
-    function(unit) {
+    function(unit, index) {
 
 
       const card =
         document.createElement(
-          "div"
+          "details"
         );
 
 
       card.className =
-        "card";
+        "card unit-card";
 
 
       const hasDrive =
@@ -673,12 +858,42 @@ function renderTeachingUnits(term) {
         "CATs",
         "Exams",
         "Lesson plans",
+        "Learning plans",
         "Session plans",
         "Learning resources"
       ];
 
       const unitRecords = recordTypes.map(
         function(recordType) {
+
+          const planUrl =
+            recordType === "Learning plans"
+              ? unit.learningPlanEmbed
+              : recordType === "Session plans"
+                ? unit.sessionPlanEmbed
+                : "";
+
+          if (planUrl) {
+
+            const planId =
+              "teaching-" +
+              index +
+              (recordType === "Learning plans"
+                ? "-learning-plan"
+                : "-session-plan");
+
+            return `
+              <li>
+                <a
+                  href="#${escapeAttribute(planId)}"
+                  onclick="openUnitPlanPreview('${escapeAttribute(planId)}'); return false;">
+                  <span>${escapeHTML(recordType)}</span>
+                  <span class="unit-record-action">View plan</span>
+                </a>
+              </li>
+            `;
+
+          }
 
           return hasDrive
             ? `
@@ -705,24 +920,13 @@ function renderTeachingUnits(term) {
 
       card.innerHTML = `
 
-        <div class="card-icon">
+        <summary class="unit-card-summary">
+          <span class="card-icon">${escapeHTML(unit.icon || "📚")}</span>
+          <h3>${escapeHTML(unit.name)}</h3>
+          <span class="unit-card-chevron" aria-hidden="true"></span>
+        </summary>
 
-          ${escapeHTML(
-            unit.icon ||
-            "📚"
-          )}
-
-        </div>
-
-
-        <h3>
-
-          ${escapeHTML(
-            unit.name
-          )}
-
-        </h3>
-
+        <div class="unit-card-content">
 
         <div class="card-meta">
 
@@ -757,7 +961,7 @@ function renderTeachingUnits(term) {
 
           <h4>Records in this unit</h4>
 
-          <p>Each link opens this unit's folder. Select the matching document inside.</p>
+          <p>Open a record to view its plan or unit folder.</p>
 
           <ul>
             ${unitRecords}
@@ -765,6 +969,9 @@ function renderTeachingUnits(term) {
 
         </div>
 
+        ${renderUnitPlanEmbeds(unit, "teaching-" + index)}
+
+        </div>
       `;
 
 
@@ -821,6 +1028,7 @@ function renderUnitEvidence(term) {
 
   const evidenceTypes = [
     "Lesson plans",
+    "Learning plans",
     "Session plans",
     "Teaching preparation",
     "Academic reports",
@@ -830,16 +1038,16 @@ function renderUnitEvidence(term) {
 
 
   term.units.forEach(
-    function(unit) {
+    function(unit, index) {
 
       const card =
         document.createElement(
-          "article"
+          "details"
         );
 
 
       card.className =
-        "card evidence-unit-card";
+        "card evidence-unit-card unit-card";
 
 
       const hasDrive =
@@ -852,6 +1060,35 @@ function renderUnitEvidence(term) {
       const evidenceLinks =
         evidenceTypes.map(
           function(evidenceType) {
+
+            const planUrl =
+              evidenceType === "Learning plans"
+                ? unit.learningPlanEmbed
+                : evidenceType === "Session plans"
+                  ? unit.sessionPlanEmbed
+                  : "";
+
+            if (planUrl) {
+
+              const planId =
+                "evidence-" +
+                index +
+                (evidenceType === "Learning plans"
+                  ? "-learning-plan"
+                  : "-session-plan");
+
+              return `
+                <li>
+                  <a
+                    href="#${escapeAttribute(planId)}"
+                    onclick="openUnitPlanPreview('${escapeAttribute(planId)}'); return false;">
+                    <span>${escapeHTML(evidenceType)}</span>
+                  <span class="unit-record-action">View plan</span>
+                  </a>
+                </li>
+              `;
+
+            }
 
             return hasDrive
               ? `
@@ -877,16 +1114,22 @@ function renderUnitEvidence(term) {
 
 
       card.innerHTML = `
-        <div class="card-icon">${escapeHTML(unit.icon || "📚")}</div>
-        <h3>${escapeHTML(unit.name)}</h3>
+        <summary class="unit-card-summary">
+          <span class="card-icon">${escapeHTML(unit.icon || "📚")}</span>
+          <h3>${escapeHTML(unit.name)}</h3>
+          <span class="unit-card-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="unit-card-content">
         <div class="card-meta">
           <strong>${escapeHTML(unit.code || "Unit code not entered")}</strong><br>
           ${escapeHTML(unit.programme || "Programme not entered")}
         </div>
         <div class="unit-records">
           <h4>Supporting evidence</h4>
-          <p>Each link opens this unit's folder. Select the matching document inside.</p>
+          <p>Open a record to view its plan or unit folder.</p>
           <ul>${evidenceLinks}</ul>
+        </div>
+        ${renderUnitPlanEmbeds(unit, "evidence-" + index)}
         </div>
       `;
 

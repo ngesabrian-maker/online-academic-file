@@ -20,28 +20,68 @@
     content="#35123d">
 
   <meta
+    name="mobile-web-app-capable"
+    content="yes">
+
+  <meta
+    name="apple-mobile-web-app-capable"
+    content="yes">
+
+  <meta
+    name="apple-mobile-web-app-title"
+    content="P.O.E">
+
+  <script>
+    (function() {
+      var isPhone =
+        /Android|iPhone|iPod|Windows Phone/i.test(navigator.userAgent) &&
+        window.matchMedia("(max-width: 767px)").matches &&
+        navigator.maxTouchPoints > 0;
+
+      if (isPhone) {
+        var manifest = document.createElement("link");
+        manifest.rel = "manifest";
+        manifest.href = "manifest.webmanifest";
+        document.head.appendChild(manifest);
+      }
+    })();
+  </script>
+
+  <meta
     property="og:type"
     content="website">
 
   <meta
     property="og:site_name"
-    content="Teaching Portfolio">
+    content="Brian Ngesa | Teaching Portfolio">
 
   <meta
     property="og:title"
-    content="Teaching & Academic Portfolio">
+    content="Brian Ngesa | Teaching & Academic Portfolio">
 
   <meta
     property="og:description"
-    content="Explore teaching assignments, learning resources, academic assessments and supporting evidence.">
+    content="Explore Brian Ngesa's teaching assignments, learning resources, academic assessments and supporting evidence.">
 
   <meta
     property="og:image"
-    content="">
+    content="./goshen%20logo.png">
+
+  <meta
+    property="og:image:type"
+    content="image/png">
+
+  <meta
+    property="og:image:width"
+    content="180">
+
+  <meta
+    property="og:image:height"
+    content="180">
 
   <meta
     property="og:image:alt"
-    content="Institution logo">
+    content="Goshen Medical and Technical College logo">
 
   <meta
     name="twitter:card"
@@ -49,19 +89,19 @@
 
   <meta
     name="twitter:title"
-    content="Teaching & Academic Portfolio">
+    content="Brian Ngesa | Teaching & Academic Portfolio">
 
   <meta
     name="twitter:description"
-    content="Explore teaching assignments, learning resources, academic assessments and supporting evidence.">
+    content="Explore Brian Ngesa's teaching assignments, learning resources, academic assessments and supporting evidence.">
 
   <meta
     name="twitter:image"
-    content="">
+    content="./goshen%20logo.png">
 
   <meta
     name="twitter:image:alt"
-    content="Institution logo">
+    content="Goshen Medical and Technical College logo">
 
   <link
     rel="icon"
@@ -2650,6 +2690,141 @@
     }
 
 
+    .unit-card {
+      display: flex;
+      height: 88px;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      overflow: hidden;
+      transition: height 0.2s ease, box-shadow 0.2s ease;
+    }
+
+
+    .unit-card[open] {
+      height: min(70vh, 680px);
+      z-index: 5;
+      border-color: #93c5fd;
+      box-shadow: 0 12px 28px rgba(30, 64, 110, 0.14);
+    }
+
+
+    .unit-card-summary {
+      display: flex;
+      min-height: 88px;
+      flex: 0 0 88px;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ffffff 55%, #f5f9ff);
+      cursor: pointer;
+      list-style: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+
+    .unit-card-summary:hover {
+      background: linear-gradient(135deg, #f8fbff, #edf5ff);
+    }
+
+
+    .unit-card-summary::-webkit-details-marker {
+      display: none;
+    }
+
+
+    .unit-card-summary::marker {
+      content: "";
+    }
+
+
+    .unit-card-summary .card-icon {
+      flex: 0 0 48px;
+      margin: 0;
+    }
+
+
+    .unit-card-summary h3 {
+      flex: 1;
+      margin: 0;
+    }
+
+
+    .unit-card-chevron {
+      width: 10px;
+      height: 10px;
+      flex: 0 0 10px;
+      margin-right: 4px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform 0.18s ease;
+    }
+
+
+    .unit-card[open] .unit-card-chevron {
+      transform: rotate(225deg);
+    }
+
+
+    .unit-card-content {
+      width: 100%;
+      height: calc(min(70vh, 680px) - 90px);
+      min-height: 0;
+      flex: 0 0 auto;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #3b82f6 #eaf2ff;
+      padding: 20px 20px 24px 24px;
+      background: white;
+      border-top: 1px solid #dbeafe;
+    }
+
+
+    .unit-card-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+
+    .unit-card-content::-webkit-scrollbar-track {
+      margin: 8px 0;
+      border-radius: 999px;
+      background: #eaf2ff;
+    }
+
+
+    .unit-card-content::-webkit-scrollbar-thumb {
+      border: 1px solid #eaf2ff;
+      border-radius: 999px;
+      background: #3b82f6;
+    }
+
+
+    .unit-card-content::-webkit-scrollbar-thumb:hover {
+      background: #1d4ed8;
+    }
+
+
+    .unit-card[open] .unit-card-summary {
+      border-radius: 13px 13px 0 0;
+      background: linear-gradient(120deg, #eff6ff, #f8fbff);
+    }
+
+
+    .unit-card[open] .unit-card-summary .card-icon {
+      background: #dbeafe;
+    }
+
+
+    .unit-card-summary:focus-visible {
+      outline: 3px solid #3b82f6;
+      outline-offset: -3px;
+    }
+
+
     .card:hover {
       border-color: #c8d9e8;
       box-shadow: 0 12px 26px rgba(22, 53, 81, 0.09);
@@ -2753,6 +2928,109 @@
     .unit-record-unavailable .unit-record-action {
       color: var(--muted);
       font-weight: 500;
+    }
+
+
+    .unit-plan-dialog {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #f4f6f9;
+      color: var(--text);
+    }
+
+
+    .unit-plan-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+
+    .unit-plan-dialog-content {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+    }
+
+
+    .unit-plan-dialog-header {
+      display: flex;
+      min-height: 64px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: white;
+    }
+
+
+    .unit-plan-dialog-header h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+
+    .unit-plan-close {
+      display: inline-flex;
+      min-height: 42px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      color: var(--primary);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+
+    .unit-plan-close:hover {
+      background: #f2eaf4;
+    }
+
+
+    .unit-plan-dialog iframe {
+      display: block;
+      width: 100%;
+      min-height: 0;
+      flex: 1;
+      border: 0;
+      background: white;
+    }
+
+
+    @media (max-width: 600px) {
+      .unit-plan-dialog-header {
+        min-height: 56px;
+        gap: 10px;
+        padding: 8px 12px;
+      }
+
+      .unit-plan-dialog-header h2 {
+        font-size: 0.92rem;
+      }
+
+      .unit-plan-close {
+        min-height: 40px;
+        gap: 5px;
+        padding: 7px 10px;
+        font-size: 0.82rem;
+      }
     }
 
 
@@ -3049,6 +3327,87 @@
     }
 
 
+    [hidden] {
+      display: none !important;
+    }
+
+
+    .pwa-status {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1000;
+      display: flex;
+      max-width: min(520px, calc(100vw - 32px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      box-shadow: 0 10px 28px rgba(30, 64, 110, 0.18);
+      font-size: 0.9rem;
+    }
+
+
+    .pwa-status[hidden] {
+      display: none;
+    }
+
+
+    .pwa-reload {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+
+    .pwa-reload:hover {
+      background: #1d4ed8;
+    }
+
+
+    .pwa-install-dialog {
+      width: min(420px, calc(100vw - 32px));
+      margin: auto;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      color: var(--text);
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+    }
+
+
+    .pwa-install-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.58);
+    }
+
+
+    .pwa-install-content {
+      display: grid;
+      gap: 14px;
+    }
+
+
+    .pwa-install-content h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+
+    .pwa-install-content p {
+      color: var(--muted);
+    }
+
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -3314,44 +3673,28 @@
 
 
     <p>
-
-      Browse teaching assignments, learning materials and
-      supporting evidence. Choose an academic term above to
-      explore its records.
-
+      Browse course records, learning materials and
+      supporting evidence for the selected term.
     </p>
 
 
     <div class="hero-buttons">
-
 
       <button
         class="button"
         type="button"
         onclick="showSectionById('teaching')">
 
-        View teaching units
+        Explore this term
 
       </button>
-
 
       <button
         class="button secondary"
+        id="installAppButton"
         type="button"
-        onclick="showSectionById('resources')">
-
-        Browse learning resources
-
-      </button>
-
-
-      <button
-        class="button warning"
-        type="button"
-        onclick="showSectionById('restricted')">
-
-        🔒 Academic Documents
-
+        hidden>
+        Install P.O.E
       </button>
 
 
@@ -3413,152 +3756,6 @@
     </div>
 
 
-    <div class="stat-card">
-
-      <div class="number">
-        3
-      </div>
-
-      <div class="label">
-        Terms Per Academic Year
-      </div>
-
-    </div>
-
-
-  </div>
-
-
-  <!-- PORTFOLIO SECTIONS -->
-
-  <div class="section-title">
-
-    <h2>
-      Portfolio Sections
-    </h2>
-
-    <p>
-      Access the academic record for the selected term.
-    </p>
-
-  </div>
-
-
-  <div class="card-grid">
-
-
-    <div class="card">
-
-      <div class="card-icon">
-        📚
-      </div>
-
-      <h3>
-        Teaching
-      </h3>
-
-      <p>
-        Browse each unit's folder, including its CATs,
-        exams, plans and learning resources.
-      </p>
-
-      <button
-        class="button"
-        type="button"
-        onclick="showSectionById('teaching')">
-
-        View teaching units
-
-      </button>
-
-    </div>
-
-
-    <div class="card">
-
-      <div class="card-icon">
-        📖
-      </div>
-
-      <h3>
-        Learning Resources
-      </h3>
-
-      <p>
-        Lecture notes, digital learning materials,
-        presentations and revision resources.
-      </p>
-
-      <button
-        class="button"
-        type="button"
-        onclick="showSectionById('resources')">
-
-        Browse resources
-
-      </button>
-
-    </div>
-
-
-    <div class="card">
-
-      <div class="card-icon">
-        📋
-      </div>
-
-      <h3>
-        Unit Plans &amp; Evidence
-      </h3>
-
-      <p>
-        Lesson plans, session plans and supporting evidence,
-        organized by teaching unit.
-      </p>
-
-      <button
-        class="button"
-        type="button"
-        onclick="showSectionById('evidence')">
-
-        View unit evidence
-
-      </button>
-
-    </div>
-
-
-    <div class="card restricted-card">
-
-      <span class="restricted-label">
-        RESTRICTED
-      </span>
-
-      <div class="card-icon">
-        🔒
-      </div>
-
-      <h3>
-        Academic Assessments
-      </h3>
-
-      <p>
-        CATs, examinations, marking schemes and
-        question banks requiring controlled access.
-      </p>
-
-      <button
-        class="button warning"
-        type="button"
-        onclick="showSectionById('restricted')">
-
-        View restricted documents
-
-      </button>
-
-    </div>
-
-
   </div>
 
 
@@ -3588,13 +3785,6 @@
     </p>
 
   </div>
-
-
-<div
-  id="teachingNotice">
-</div>
-
-
 <!-- COMPLETE TERM FILE -->
 
 <div
@@ -3638,13 +3828,6 @@
     </p>
 
   </div>
-
-
-  <div
-    id="resourceNotice">
-  </div>
-
-
   <div class="card-grid">
 
 
@@ -3805,13 +3988,6 @@
     </p>
 
   </div>
-
-
-  <div
-    id="evidenceNotice">
-  </div>
-
-
   <div
     class="card-grid"
     id="unitEvidence">
@@ -4192,6 +4368,7 @@
 <script src="js/portfolio-data.js"></script>
 <script src="js/portfolio.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/pwa.js"></script>
 
 
 </body>
