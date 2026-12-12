@@ -1,8 +1,8 @@
 "use strict";
 
-const CACHE_NAME = "teaching-portfolio-v6";
+const CACHE_NAME = "teaching-portfolio-v7";
 const CORE_ASSETS = [
-  "./PORTFOLIO.HTML",
+  "./index.html",
   "./manifest.webmanifest",
   "./goshen logo.png",
   "./icons/goshen-192.png",
@@ -90,7 +90,7 @@ self.addEventListener("fetch", function(event) {
             }
 
             if (request.mode === "navigate") {
-              return caches.match("./PORTFOLIO.HTML");
+              return caches.match("./index.html");
             }
 
             return Response.error();

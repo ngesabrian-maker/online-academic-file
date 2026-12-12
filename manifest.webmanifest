@@ -3,7 +3,7 @@
   "name": "P.O.E",
   "short_name": "P.O.E",
   "description": "Teaching assignments, learning resources and supporting evidence.",
-  "start_url": "./PORTFOLIO.HTML",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
