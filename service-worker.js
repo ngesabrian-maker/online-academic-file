@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "teaching-portfolio-v5";
+const CACHE_NAME = "teaching-portfolio-v6";
 const CORE_ASSETS = [
   "./PORTFOLIO.HTML",
   "./manifest.webmanifest",
@@ -18,7 +18,13 @@ self.addEventListener("install", function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(function(cache) {
-        return cache.addAll(CORE_ASSETS);
+        const freshAssetRequests = CORE_ASSETS.map(function(assetPath) {
+          return new Request(assetPath, {
+            cache: "reload"
+          });
+        });
+
+        return cache.addAll(freshAssetRequests);
       })
       .then(function() {
         return self.skipWaiting();
