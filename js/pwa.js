@@ -154,15 +154,6 @@
     } else {
       hideStatus();
     }
-
-    if (serviceWorkerRegistration) {
-      serviceWorkerRegistration.update().catch(function(error) {
-        showStatus(
-          "Could not check for a newer portfolio version: " + error.message,
-          false
-        );
-      });
-    }
   });
 
   if (!navigator.onLine) {
@@ -178,23 +169,28 @@
     }).then(function(registration) {
       serviceWorkerRegistration = registration;
 
-      if (navigator.onLine) {
-        registration.update().catch(function(error) {
-          showStatus(
-            "Could not check for a newer portfolio version: " + error.message,
-            false
-          );
-        });
-      }
-
       if (registration.waiting) {
         showStatus("A newer portfolio version is ready.", true);
       }
-    }).catch(function(error) {
-      showStatus(
-        "Offline support could not start: " + error.message,
-        false
-      );
+
+      registration.addEventListener("updatefound", function() {
+        const newWorker = registration.installing;
+
+        if (!newWorker) {
+          return;
+        }
+
+        newWorker.addEventListener("statechange", function() {
+          if (
+            newWorker.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            showStatus("A newer portfolio version is ready.", true);
+          }
+        });
+      });
+    }).catch(function() {
+      hideStatus();
     });
 
     navigator.serviceWorker.addEventListener("message", function(event) {
@@ -208,7 +204,7 @@
         event.data.type === "APP_CACHE_REFRESH_FAILED"
       ) {
         showStatus(
-          "Offline copy update failed: " + event.data.message,
+          "The offline copy could not be refreshed right now.",
           false
         );
       }

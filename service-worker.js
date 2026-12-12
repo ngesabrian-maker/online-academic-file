@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "teaching-portfolio-v4";
+const CACHE_NAME = "teaching-portfolio-v5";
 const CORE_ASSETS = [
   "./PORTFOLIO.HTML",
   "./manifest.webmanifest",
